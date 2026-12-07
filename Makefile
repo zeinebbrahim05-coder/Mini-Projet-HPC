@@ -10,7 +10,7 @@ BIN_SEQ = main_seq
 SRC_RLE = src/rle.c src/main_rle_seq.c
 BIN_RLE = main_rle_seq
 
-all:  rle rle_openmp
+all:  rle rle_openmp rle_mpi
 
 seq: $(BIN_SEQ)
 
@@ -34,3 +34,13 @@ rle_openmp: $(BIN_RLE_OMP)
 
 $(BIN_RLE_OMP): $(SRC_RLE_OMP)
 	$(CC) $(CFLAGS_OMP) -o $@ $^ $(LDFLAGS)
+# --- RLE MPI (Membre 3) ---
+CC_MPI = mpicc
+CFLAGS_MPI = -O2 -Wall -Wextra -std=c11 -D_POSIX_C_SOURCE=199309L -Iinclude
+SRC_RLE_MPI = src/rle.c src/rle_mpi.c src/main_rle_mpi.c
+BIN_RLE_MPI = main_rle_mpi
+
+rle_mpi: $(BIN_RLE_MPI)
+
+$(BIN_RLE_MPI): $(SRC_RLE_MPI)
+	$(CC_MPI) $(CFLAGS_MPI) -o $@ $^ $(LDFLAGS)
