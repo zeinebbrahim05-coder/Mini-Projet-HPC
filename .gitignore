@@ -1,2 +1,4 @@
-main_rle_seq
+main_seq
+test_validation
 *.o
+results/
