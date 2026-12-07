@@ -10,7 +10,7 @@ BIN_SEQ = main_seq
 SRC_RLE = src/rle.c src/main_rle_seq.c
 BIN_RLE = main_rle_seq
 
-all:  rle
+all:  rle rle_openmp
 
 seq: $(BIN_SEQ)
 
@@ -25,3 +25,12 @@ clean:
 	rm -f $(BIN_SEQ) $(BIN_RLE) *.o
 
 .PHONY: all seq rle clean
+# --- RLE OpenMP (Membre 3) ---
+CFLAGS_OMP = $(CFLAGS) -fopenmp
+SRC_RLE_OMP = src/rle.c src/rle_openmp.c src/main_rle_openmp.c
+BIN_RLE_OMP = main_rle_openmp
+
+rle_openmp: $(BIN_RLE_OMP)
+
+$(BIN_RLE_OMP): $(SRC_RLE_OMP)
+	$(CC) $(CFLAGS_OMP) -o $@ $^ $(LDFLAGS)
