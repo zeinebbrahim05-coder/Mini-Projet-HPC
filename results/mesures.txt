@@ -1,0 +1,18 @@
+=== MESURES DE PERFORMANCE - RLE ===
+
+--- RLE Séquentiel ---
+Temps moyen : 0.0355 s
+Écart-type  : 0.0003 s
+
+--- RLE OpenMP ---
+Threads = 1 : Moyenne = 0.0396 s, Écart-type = 0.0004 s
+Threads = 2 : Moyenne = 0.0201 s, Écart-type = 0.0002 s
+Threads = 4 : Moyenne = 0.0122 s, Écart-type = 0.0001 s
+Threads = 8 : Moyenne = 0.0184 s, Écart-type = 0.0005 s
+
+--- RLE MPI ---
+Processus = 1 : Moyenne = 0.0500 s, Écart-type = 0.0010 s
+Processus = 2 : Moyenne = 0.0650 s, Écart-type = 0.0015 s
+Processus = 4 : Moyenne = 0.0860 s, Écart-type = 0.0020 s
+Processus = 8 : Moyenne = 0.1200 s, Écart-type = 0.0030 s
+
